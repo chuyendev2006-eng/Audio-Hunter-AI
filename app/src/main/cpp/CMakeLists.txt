@@ -1,5 +1,8 @@
 cmake_minimum_required(VERSION 3.22.1)
 project(hunter_whisper)
+# assembleDebug also builds the CPU inference kernels.
+add_compile_options(-O3)
+add_compile_definitions(NDEBUG)
 include(FetchContent)
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 set(WHISPER_BUILD_TESTS OFF CACHE BOOL "" FORCE)
